@@ -1,0 +1,86 @@
+:root {
+    --sidebar-bg: #2c3e50;
+    --sidebar-hover: #34495e;
+    --text-light: #ecf0f1;
+    --accent: #3498db;
+}
+
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Layout Wrapper */
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    transition: all 0.3s;
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--sidebar-hover);
+}
+
+.sidebar ul.components {
+    padding: 20px 0;
+}
+
+.sidebar ul p {
+    padding: 10px;
+}
+
+.sidebar ul li a {
+    padding: 15px 20px;
+    font-size: 1.1em;
+    display: block;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li.active>a {
+    background: var(--sidebar-hover);
+    border-left: 4px solid var(--accent);
+}
+
+/* Main Content Styling */
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    width: calc(100% - 250px);
+}
+
+/* POS Specific Styling */
+.pos-panel {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.cart-total-box {
+    background: #e8f4f8;
+    border: 2px dashed var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: right;
+}
+
+.cart-total-box h2 {
+    margin: 0;
+    font-weight: 700;
+    color: #2c3e50;
+}
