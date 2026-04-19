@@ -1,86 +1,339 @@
 :root {
-    --sidebar-bg: #2c3e50;
-    --sidebar-hover: #34495e;
-    --text-light: #ecf0f1;
-    --accent: #3498db;
+    --brand-primary: #1e3a8a;
+    --brand-secondary: #0f766e;
+    --brand-accent: #f59e0b;
+    --surface: #ffffff;
+    --surface-muted: rgba(255, 255, 255, 0.78);
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --border-soft: rgba(148, 163, 184, 0.22);
+    --danger-soft: #fee2e2;
+    --success-soft: #dcfce7;
+    --warning-soft: #fef3c7;
+    --app-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    --card-shadow: 0 16px 35px rgba(15, 23, 42, 0.08);
+    --sidebar-width: 270px;
 }
 
-body {
-    background-color: #f4f6f9;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    overflow-x: hidden;
+* {
+    box-sizing: border-box;
 }
 
-/* Layout Wrapper */
-.wrapper {
+body.app-body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--text-primary);
+    background:
+        radial-gradient(circle at top left, rgba(30, 58, 138, 0.22), transparent 34%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.18), transparent 28%),
+        linear-gradient(135deg, #eff6ff 0%, #f8fafc 45%, #ecfeff 100%);
+}
+
+a {
+    text-decoration: none;
+}
+
+.app-shell {
     display: flex;
     min-height: 100vh;
 }
 
-/* Sidebar Styling */
-.sidebar {
-    width: 250px;
-    background-color: var(--sidebar-bg);
-    color: var(--text-light);
-    transition: all 0.3s;
+.app-sidebar {
+    width: var(--sidebar-width);
+    flex: 0 0 var(--sidebar-width);
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    box-shadow: var(--app-shadow);
+    position: sticky;
+    top: 0;
+    height: 100vh;
 }
 
-.sidebar-header {
-    padding: 20px;
-    text-align: center;
-    border-bottom: 1px solid var(--sidebar-hover);
+.app-brand {
+    margin-bottom: 2rem;
 }
 
-.sidebar ul.components {
-    padding: 20px 0;
+.app-brand small,
+.sidebar-footer {
+    color: rgba(255, 255, 255, 0.7);
 }
 
-.sidebar ul p {
-    padding: 10px;
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.55rem;
+    color: rgba(255, 255, 255, 0.78);
+    border-radius: 1rem;
+    transition: all 0.2s ease;
 }
 
-.sidebar ul li a {
-    padding: 15px 20px;
-    font-size: 1.1em;
-    display: block;
-    color: var(--text-light);
-    text-decoration: none;
-    transition: 0.2s;
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateX(2px);
 }
 
-.sidebar ul li a:hover,
-.sidebar ul li.active>a {
-    background: var(--sidebar-hover);
-    border-left: 4px solid var(--accent);
+.app-main {
+    flex: 1;
+    padding: 1.5rem;
 }
 
-/* Main Content Styling */
-.main-content {
-    flex-grow: 1;
-    padding: 20px;
-    width: calc(100% - 250px);
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
-/* POS Specific Styling */
-.pos-panel {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    padding: 20px;
-    height: calc(100vh - 40px);
-    overflow-y: auto;
+.topbar-card,
+.glass-card {
+    background: var(--surface-muted);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 1.5rem;
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(16px);
 }
 
-.cart-total-box {
-    background: #e8f4f8;
-    border: 2px dashed var(--accent);
-    border-radius: 8px;
-    padding: 20px;
-    text-align: right;
+.topbar-card {
+    padding: 1rem 1.25rem;
 }
 
-.cart-total-box h2 {
-    margin: 0;
+.hero-panel {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.92), rgba(15, 118, 110, 0.9));
+    color: #fff;
+    border-radius: 1.75rem;
+    box-shadow: var(--app-shadow);
+}
+
+.stat-card {
+    height: 100%;
+    padding: 1.25rem;
+    border-radius: 1.4rem;
+    background: var(--surface-muted);
+    border: 1px solid rgba(255, 255, 255, 0.56);
+    box-shadow: var(--card-shadow);
+}
+
+.stat-card .stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+}
+
+.stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.2rem;
+}
+
+.stat-card .stat-trend {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.section-card {
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background: var(--surface-muted);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    box-shadow: var(--card-shadow);
+    height: 100%;
+}
+
+.section-card .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.metric-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(15, 23, 42, 0.06);
+    color: var(--text-primary);
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: #2c3e50;
+}
+
+.status-pill.low {
+    background: var(--danger-soft);
+    color: #b91c1c;
+}
+
+.status-pill.ok {
+    background: var(--success-soft);
+    color: #166534;
+}
+
+.status-pill.warn {
+    background: var(--warning-soft);
+    color: #92400e;
+}
+
+.table-shell .fixed-table-container {
+    border: 0;
+}
+
+.table-shell .table {
+    margin-bottom: 0;
+}
+
+.table-shell th {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pos-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.product-tile {
+    border: 1px solid var(--border-soft);
+    border-radius: 1.25rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.product-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow);
+}
+
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 420px;
+    overflow: auto;
+}
+
+.cart-item {
+    padding: 0.95rem 1rem;
+    border-radius: 1.1rem;
+    background: rgba(241, 245, 249, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.qty-control {
+    max-width: 150px;
+}
+
+.empty-state {
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.inventory-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.inventory-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.95rem 1rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border-soft);
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.95rem;
+    border-color: rgba(148, 163, 184, 0.35);
+    min-height: 46px;
+}
+
+.btn {
+    border-radius: 0.95rem;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--brand-primary), #2563eb);
+    border: 0;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #15803d, var(--brand-secondary));
+    border: 0;
+}
+
+.btn-warning {
+    border: 0;
+}
+
+.page-anchor {
+    scroll-margin-top: 24px;
+}
+
+@media (max-width: 991.98px) {
+    .app-shell {
+        display: block;
+    }
+
+    .app-sidebar {
+        position: static;
+        width: auto;
+        height: auto;
+        border-radius: 0 0 1.5rem 1.5rem;
+    }
+
+    .app-main {
+        padding: 1rem;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-panel,
+    .stat-card,
+    .section-card,
+    .topbar-card {
+        border-radius: 1.2rem;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
